@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Debug shaders",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build/shaders",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": {
+      "command": "./build.sh",
+      "cwd": "$ZED_WORKTREE_ROOT",
+    },
+  },
+]
