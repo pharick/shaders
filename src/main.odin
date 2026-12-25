@@ -87,6 +87,8 @@ run :: proc() -> bool {
 
 	inpt := input.init(window)
 
+	start := f32(glfw.GetTime())
+
 	for !glfw.WindowShouldClose(window) {
 		glfw.PollEvents()
 		input.update(&inpt, window)
@@ -99,6 +101,7 @@ run :: proc() -> bool {
 
 		if reload_shaders_if_changed(&shader_program) {
 			attach_uniform_block(shader_program.handle)
+			start = f32(glfw.GetTime())
 		}
 
 		window_width, window_height := glfw.GetWindowSize(window)
@@ -111,6 +114,7 @@ run :: proc() -> bool {
 
 			update_uniforms(
 				&uniforms,
+				f32(glfw.GetTime()) - start,
 				window_size,
 				framebuffer_size,
 				inpt.mouse_pos,

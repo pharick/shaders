@@ -2,7 +2,6 @@ package main
 
 import "core:fmt"
 import gl "vendor:OpenGL"
-import "vendor:glfw"
 
 Uniforms :: struct #align (16) {
 	time:       f32,
@@ -39,13 +38,13 @@ attach_uniform_block :: proc(shader_program: u32) {
 
 update_uniforms :: proc(
 	uniforms: ^Uniforms,
+	time_elapsed: f32,
 	window_size: [2]f32,
 	framebuffer_size: [2]f32,
 	mouse_pos: [2]f32,
 	mouse_captured: bool,
 ) {
-	time := glfw.GetTime()
-	uniforms.time = f32(time)
+	uniforms.time = time_elapsed
 	uniforms.resolution = framebuffer_size
 
 	if !mouse_captured {
